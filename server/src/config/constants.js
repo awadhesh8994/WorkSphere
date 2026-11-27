@@ -1,0 +1,10 @@
+export const ROLES = ["OWNER", "ADMIN", "MANAGER", "EMPLOYEE", "VIEWER"];
+export const MEMBERSHIP_STATUS = ["ACTIVE", "SUSPENDED", "REMOVED"];
+export const TASK_STATUS = ["TODO", "IN_PROGRESS", "IN_REVIEW", "DONE"];
+export const TASK_PRIORITY = ["LOW", "MEDIUM", "HIGH", "URGENT"];
+export const PROJECT_STATUS = ["ACTIVE", "ON_HOLD", "COMPLETED", "ARCHIVED"];
+export const PROJECT_VISIBILITY = ["ORGANIZATION", "PRIVATE"];
+export const PROJECT_ACCESS = ["MANAGER", "MEMBER", "VIEWER"];
+export const SUBSCRIPTION_STATUS = ["INCOMPLETE", "TRIALING", "ACTIVE", "PAST_DUE", "CANCELED", "UNPAID", "EXPIRED"];
+export const NOTIFICATION_TYPES = ["task.assigned", "task.status_changed", "comment.created", "comment.mentioned", "task.due_soon", "member.invited", "project.added", "billing.updated"];
+export const PAST_DUE_GRACE_DAYS = 7;
