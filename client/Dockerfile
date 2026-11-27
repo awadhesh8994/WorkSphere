@@ -8,6 +8,7 @@ COPY client ./client
 RUN npm run build --workspace client
 
 FROM nginx:1.27-alpine
-COPY client/nginx.conf /etc/nginx/conf.d/default.conf
+ENV PORT=10000 API_URL=http://api:5000
+COPY client/nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/client/dist /usr/share/nginx/html
-EXPOSE 80
+EXPOSE 10000

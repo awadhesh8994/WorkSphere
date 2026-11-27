@@ -30,6 +30,18 @@ No Docker? Install MongoDB locally, start it with `mongod --replSet rs0`, run `r
 
 **Development conveniences** (disabled in production): emails are shown at http://localhost:5173/dev/mailbox when no SMTP server is configured (invitations and password resets), and a payment simulator lets the owner try upgrades.
 
+## Deploy to Render
+
+The `render.yaml` Blueprint creates the API and web services. MongoDB is external:
+
+1. Create a MongoDB Atlas cluster and database user, then copy its Node.js connection string for the `worksphere` database.
+2. In Atlas Network Access, allow the Render service's outbound IP addresses. Keep database credentials private.
+3. In Render, create a Blueprint from this repository's `main` branch and set the `MONGODB_URI` prompted for the API service.
+4. The default web URL is `https://worksphere-web.onrender.com`. If Render assigns a different URL, or after adding a custom domain, update the API service's `CLIENT_URL` to that exact HTTPS origin.
+5. Test `https://<your-web-host>/api/v1/health`, then register a new account. Do not run the demo seed in production.
+
+The Blueprint uses Render's free web-service plan. Free services can sleep when idle, and their local filesystem is ephemeral; uploaded files will not persist across restarts. For persistent uploads, use a paid persistent disk mounted at `/data/uploads` or configure durable object storage. Configure SMTP environment variables on the API service to send password-reset and invitation emails. Billing remains simulated.
+
 ## What you get
 
 - **Sign-in:** registration, login, refresh-token rotation with reuse detection, password reset, change password, device list.

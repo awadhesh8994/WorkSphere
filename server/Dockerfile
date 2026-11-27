@@ -13,5 +13,5 @@ COPY server ./server
 WORKDIR /app/server
 RUN mkdir -p /data/uploads && chown -R node:node /data /app
 USER node
-EXPOSE 5000
+EXPOSE 10000
 CMD ["node", "src/server.js"]

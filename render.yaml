@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: worksphere-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_URL
+        value: https://worksphere-web.onrender.com
+      - key: MONGODB_URI
+        sync: false
+      - key: REDIS_URL
+        value: ""
+      - key: RUN_WORKERS
+        value: "true"
+      - key: UPLOAD_DIR
+        value: /data/uploads
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: FILE_SIGNING_SECRET
+        generateValue: true
+      - key: BILLING_WEBHOOK_SECRET
+        generateValue: true
+
+  - type: web
+    name: worksphere-web
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./client/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: API_URL
+        fromService:
+          type: web
+          name: worksphere-api
+          property: url
